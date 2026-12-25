@@ -15,10 +15,10 @@
 - 创建仓库
 - 创建 README
 - 查看提交历史
-- 创建 Issue
+- 创建和关闭 Issue
+- 创建分支
+- 提交 Pull Request
 
 ## 下一步计划
 
-- 学习创建分支
-- 学习提交 Pull Request
 - 尝试在 Windows 电脑上使用本地 Git
