@@ -382,68 +382,101 @@ requestAnimationFrame(draw);
 })();
 </script>
 
+
 <main class="content" id="music">
 <style>
-*{box-sizing:border-box;margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{background:linear-gradient(180deg,#0d1026,#171233 60%,#1d1440);color:#fff4e6;padding:28px 26px 22px;border-radius:18px;position:relative;overflow:hidden}
-.wrap:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 78% 12%,#fff8,transparent),radial-gradient(1.5px 1.5px at 55% 30%,#ffd6a588,transparent),radial-gradient(1px 1px at 30% 65%,#fff7,transparent),radial-gradient(1.5px 1.5px at 90% 55%,#fff8,transparent),radial-gradient(1px 1px at 5% 85%,#fff6,transparent);pointer-events:none}
-h1{font-size:30px;font-weight:300;letter-spacing:6px}
-.sub{color:#ffb3a7;font-size:13px;margin:6px 0 16px;letter-spacing:2px}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;position:relative}
-.tag{border:1px solid #ffffff33;background:#ffffff10;color:#ffe9d6;border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer}
+*{box-sizing:border-box}body{margin:0;background:#0d1026}
+.fwrap{max-width:1200px;margin:0 auto;padding:0 40px 110px;color:#fff4e6;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#0d1026,#171233 50%,#1d1440)}
+.fnav{position:sticky;top:0;z-index:50;display:flex;gap:22px;align-items:center;padding:16px 4px;background:rgba(13,16,38,.88);backdrop-filter:blur(8px);flex-wrap:wrap}
+.fnav b{letter-spacing:2px}.fnav a{color:#ffe9d6;text-decoration:none;font-size:14px;opacity:.85}.fnav a:hover{opacity:1;color:#ffd6a5}
+.fsec{padding:44px 0 8px}.fsec h2{font-size:30px;font-weight:300;letter-spacing:6px;margin:0}
+.fsub{color:#ffb3a7;font-size:13px;margin:8px 0 20px;letter-spacing:2px}
+.today{display:flex;gap:24px;background:#ffffff0d;border:1px solid #ffd6a544;border-radius:16px;padding:22px;align-items:center}
+.today img{width:180px;height:180px;border-radius:14px;object-fit:cover}
+.today h3{font-size:26px;margin:6px 0}.today p{color:#ffe9d6cc;line-height:1.7}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.tag{border:1px solid #ffffff33;background:#ffffff10;color:#ffe9d6;border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer}
 .tag.on{background:linear-gradient(90deg,#ffd6a5,#f4a2b8);color:#3a1c2e;border-color:transparent;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;position:relative}
-.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;padding:12px;backdrop-filter:blur(4px);transition:.25s}
-.card:hover{transform:translateY(-4px);border-color:#ffd6a566}
-.card img{width:100%;aspect-ratio:1;border-radius:10px;object-fit:cover;display:block}
-.card.playing{border-color:#ffd6a5;box-shadow:0 0 18px #ffd6a555}
-.name{font-size:16px;margin-top:10px}
-.artist{font-size:12px;color:#cbb8e8;margin-top:2px}
-.note{font-size:12px;color:#ffe9d6cc;margin-top:7px;line-height:1.5;min-height:36px}
+.search{margin-left:auto;background:#ffffff10;border:1px solid #ffffff33;border-radius:999px;padding:8px 16px;color:#fff4e6;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:16px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#ffd6a566}.card.playing{border-color:#ffd6a5;box-shadow:0 0 22px #ffd6a555}
+.card img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;display:block;cursor:pointer}
+.name{font-size:18px;margin-top:12px}.artist{font-size:12px;color:#cbb8e8;margin-top:3px}
+.note{font-size:13px;color:#ffe9d6cc;margin-top:8px;line-height:1.6;min-height:42px}
 .mood{font-size:11px;color:#f4a2b8;margin-top:6px}
-.row{display:flex;gap:8px;margin-top:10px}
-.play{flex:1;border:0;border-radius:999px;padding:7px 0;background:linear-gradient(90deg,#ffd6a5,#f4a2b8);color:#3a1c2e;font-weight:600;cursor:pointer;font-size:13px}
-.ext{border:1px solid #ffffff33;background:transparent;color:#ffe9d6;border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer;text-decoration:none}
-.foot{margin-top:16px;font-size:12px;color:#cbb8e899;position:relative}
+.row{display:flex;gap:8px;margin-top:12px}
+.play{flex:1;border:0;border-radius:999px;padding:9px 0;background:linear-gradient(90deg,#ffd6a5,#f4a2b8);color:#3a1c2e;font-weight:600;cursor:pointer}
+.ext{border:1px solid #ffffff33;color:#ffe9d6;border-radius:999px;padding:9px 14px;font-size:12px;text-decoration:none}
+.plist{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pl{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:16px;padding:22px}
+.pl h3{margin:0 0 4px;font-size:20px}.pl .alias{color:#f4a2b8;font-size:12px}.pl p{color:#ffe9d6cc;font-size:13px;line-height:1.7}
+.pl ol{margin:14px 0;padding-left:20px;color:#ffe9d6;font-size:14px;line-height:2}
+.pl li{cursor:pointer}.pl li:hover{color:#ffd6a5}
+.essays{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.essay{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:16px;padding:22px}
+.essay h3{margin-top:0}.essay p{color:#ffe9d6cc;line-height:1.9;font-size:14px}
+.about{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:16px;padding:26px;line-height:2;color:#ffe9d6}
+.foot{text-align:center;color:#cbb8e8;padding:50px 0 10px;letter-spacing:2px;font-size:13px}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:100;background:rgba(16,13,38,.94);backdrop-filter:blur(10px);border-top:1px solid #ffd6a544;display:flex;align-items:center;gap:16px;padding:10px 22px;color:#fff4e6;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.player img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.player .info{min-width:150px}.player .info b{display:block;font-size:14px}.player .info span{font-size:12px;color:#cbb8e8}
+.pbtn{background:none;border:0;color:#ffd6a5;font-size:20px;cursor:pointer}
+.prog{flex:1;height:5px;background:#ffffff22;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd6a5,#f4a2b8)}
+@media(max-width:820px){.grid,.plist,.essays{grid-template-columns:repeat(2,1fr)}.fwrap{padding:0 16px 110px}.today{flex-direction:column;text-align:center}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.plist,.essays{grid-template-columns:1fr}}
 </style>
-<div class="wrap">
-<h1>星轨歌单</h1>
-<div class="sub">把此刻的心情，交给一首歌 · 点击试听官方片段</div>
-<div class="tags" id="tags"></div>
-<div class="grid" id="grid"></div>
-<div class="foot">试听为 Apple 官方 30 秒片段 · 完整版请前往正版平台</div>
+<div class="fwrap">
+<nav class="fnav"><b>✦ 我的想法与创意</b><a href="#top">首页</a><a href="#music">星轨歌单</a><a href="#playlists">主题歌单</a><a href="#essays">音乐随笔</a><a href="#about">关于我</a></nav>
+<section class="fsec" id="today"><h2>今日星曲</h2><div class="fsub">一首旋律，接住此刻的情绪</div><div class="today" id="todayCard"></div></section>
+<section class="fsec"><h2>星轨歌单</h2><div class="fsub">把此刻的心情，交给一首歌 · 共 23 首 · 官方 30 秒试听</div>
+<div class="tags" id="tags"></div><div class="grid" id="grid"></div></section>
+<section class="fsec" id="playlists"><h2>主题歌单</h2><div class="fsub">不同的心情，都有对应的星空</div><div class="plist" id="plist"></div></section>
+<section class="fsec" id="essays"><h2>音乐随笔</h2><div class="fsub">记录听歌时，闪过的那些想法</div><div class="essays" id="essayBox"></div></section>
+<section class="fsec" id="about"><h2>关于我</h2><div class="fsub">在星空里，收藏灵感与回忆</div>
+<div class="about">你好，我是 Yuchen。这里是我的想法与创意小站，也是一片属于音乐和回忆的星空。我喜欢把听歌时的感受、生活里的灵感和一些零碎的想法记录下来。希望你在这里听到喜欢的旋律，也能遇见某个熟悉的瞬间。</div></section>
+<div class="foot">愿每一段旋律，都能照亮某个瞬间<br><span style="opacity:.7">试听为 Apple 官方 30 秒片段 · 完整版请前往正版平台</span></div>
 </div>
+<div class="player" id="player" style="display:none"><img id="pImg"><div class="info"><b id="pName"></b><span id="pArtist">周杰伦 · 官方试听</span></div>
+<button class="pbtn" id="pPrev">⏮</button><button class="pbtn" id="pPlay">⏸</button><button class="pbtn" id="pNext">⏭</button>
+<div class="prog"><i id="pBar"></i></div><span id="pTime" style="font-size:12px;color:#cbb8e8">0:00 / 0:30</span></div>
 <script>
-const SONGS=[
-{name:"晴天",album:"叶惠美",mood:"青春",note:"风掠过旧时光，把少年的心事藏进旋律里。",img:"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/45/8a/e4/458ae484-dc8b-5683-ce04-8d2948346462/JAY.jpg/400x400bb.jpg",pre:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/d0/e7/20d0e7db-9c12-795a-d738-2fc3dde4ac9a/mzaf_10317517925583301645.plus.aac.p.m4a",link:"https://music.apple.com/tw/album/%E6%99%B4%E5%A4%A9/535824731?i=535824738&uo=4"},
-{name:"七里香",album:"七里香",mood:"青春",note:"窗外的麻雀，在电线杆上多嘴。",img:"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/29/c1/2d/29c12de6-54b4-f549-9d9f-07d8a04221ea/JAY.jpg/400x400bb.jpg",pre:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/4e/e2/994ee285-7c0d-73ab-85b7-8d3899a17242/mzaf_12441330510018253101.plus.aac.p.m4a",link:"https://music.apple.com/tw/album/%E4%B8%83%E9%87%8C%E9%A6%99/536114662?i=536115195&uo=4"},
-{name:"夜曲",album:"11月的萧邦",mood:"深夜",note:"为你弹奏肖邦的夜曲，纪念我死去的爱情。",img:"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9e/35/ad/9e35ad1e-749e-75b6-0539-1e80cea1817b/JAY11.jpg/400x400bb.jpg",pre:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/49/d9/63/49d96370-e197-5629-b8bb-bdd954c1b576/mzaf_217123187122990137.plus.aac.p.m4a",link:"https://music.apple.com/tw/album/%E5%A4%9C%E6%9B%B2/536009641?i=536009642&uo=4"},
-{name:"稻香",album:"魔杰座",mood:"治愈",note:"还记得你说家是唯一的城堡。",img:"https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/1b/63/9e/1b639e5b-f8ca-a6e1-8612-6396bc9ff0eb/4711448407424.jpg/400x400bb.jpg",pre:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/d8/da/afd8daa7-b2aa-fb44-b4e0-258ad25187f5/mzaf_18323630198043973445.plus.aac.p.m4a",link:"https://music.apple.com/tw/album/%E7%A8%BB%E9%A6%99/1624000713?i=1624001324&uo=4"},
-{name:"青花瓷",album:"我很忙",mood:"怀旧",note:"天青色等烟雨，而我在等你。",img:"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b8/83/7f/b8837f2a-324a-f6ad-ff5a-0805e9210181/JAY.jpg/400x400bb.jpg",pre:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/15/ff/3a15ff0b-ee24-a863-db04-8a489be66397/mzaf_1259240667288251806.plus.aac.p.m4a",link:"https://music.apple.com/tw/album/%E9%9D%92%E8%8A%B1%E7%93%B7/536030690?i=536030695&uo=4"},
-{name:"简单爱",album:"范特西",mood:"青春",note:"我想就这样牵着你的手不放开。",img:"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a4/f2/f0/a4f2f0d4-cc80-d1a0-7f20-a0cc842a523c/JAY.jpg/400x400bb.jpg",pre:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/c2/35/99c23519-691d-28bd-3263-54ee44ea4b1a/mzaf_16660115524814344678.plus.aac.p.m4a",link:"https://music.apple.com/tw/album/%E7%B0%A1%E5%96%AE%E6%84%9B/535739206?i=535739351&uo=4"},
-{name:"告白气球",album:"周杰伦的床边故事",mood:"治愈",note:"亲爱的，爱上你，从那天起，甜蜜的很轻易。",img:"https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/58/28/f4/5828f491-62ab-61b6-25b4-23838e4f1dcf/dj.sxbqzong.jpg/400x400bb.jpg",pre:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e5/24/59/e5245986-c2d0-a701-5bde-bbc9373da1dc/mzaf_13819014783674734406.plus.aac.p.m4a",link:"https://music.apple.com/tw/album/%E5%91%8A%E7%99%BD%E6%B0%A3%E7%90%83/1118757859?i=1118757877&uo=4"},
-{name:"不能说的秘密",album:"不能说的秘密",mood:"深夜",note:"最美的不是下雨天，是曾与你躲过雨的屋檐。",img:"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/97/7b/6f/977b6f87-746d-637d-a52e-235005fc84a4/4711448407394.jpg/400x400bb.jpg",pre:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/b9/5b/4ab95b4c-2204-eb57-d50d-49d08a9b156d/mzaf_7071041114377810492.plus.aac.p.m4a",link:"https://music.apple.com/tw/album/%E4%B8%8D%E8%83%BD%E8%AA%AA%E7%9A%84%E7%A7%98%E5%AF%86/1624051140?i=1624051288&uo=4"},
-{name:"蒲公英的约定",album:"我很忙",mood:"怀旧",note:"一起长大的约定，那样清晰。",img:"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b8/83/7f/b8837f2a-324a-f6ad-ff5a-0805e9210181/JAY.jpg/400x400bb.jpg",pre:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e1/e9/94/e1e9945c-e0a8-d7fc-9b85-843cf785cecb/mzaf_5426248604184303369.plus.aac.p.m4a",link:"https://music.apple.com/tw/album/%E8%92%B2%E5%85%AC%E8%8B%B1%E7%9A%84%E7%B4%84%E5%AE%9A/536030690?i=536030697&uo=4"},
-{name:"一路向北",album:"11月的萧邦",mood:"深夜",note:"我一路向北，离开有你的季节。",img:"https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9e/35/ad/9e35ad1e-749e-75b6-0539-1e80cea1817b/JAY11.jpg/400x400bb.jpg",pre:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/23/91/f6239173-79c5-663b-0894-b143753d1722/mzaf_10517715920157224642.plus.aac.p.m4a",link:"https://music.apple.com/tw/album/%E4%B8%80%E8%B7%AF%E5%90%91%E5%8C%97-bonus-track/536009641?i=536009753&uo=4"}
-];
-const audio=new Audio();let cur=-1;
+const DATA={"songs": [{"name": "晴天", "album": "叶惠美", "mood": "青春", "note": "有些夏天不会重来，但旋律可以替我们记得。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/45/8a/e4/458ae484-dc8b-5683-ce04-8d2948346462/JAY.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/d0/e7/20d0e7db-9c12-795a-d738-2fc3dde4ac9a/mzaf_10317517925583301645.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E6%99%B4%E5%A4%A9/535824731?i=535824738&uo=4"}, {"name": "七里香", "album": "七里香", "mood": "青春", "note": "晚风里的心动，总是比语言更长久。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/29/c1/2d/29c12de6-54b4-f549-9d9f-07d8a04221ea/JAY.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/4e/e2/994ee285-7c0d-73ab-85b7-8d3899a17242/mzaf_12441330510018253101.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E4%B8%83%E9%87%8C%E9%A6%99/536114662?i=536115195&uo=4"}, {"name": "夜曲", "album": "11月的萧邦", "mood": "深夜", "note": "安静的悲伤，也能拥有温柔的力量。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9e/35/ad/9e35ad1e-749e-75b6-0539-1e80cea1817b/JAY11.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/49/d9/63/49d96370-e197-5629-b8bb-bdd954c1b576/mzaf_217123187122990137.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E5%A4%9C%E6%9B%B2/536009641?i=536009642&uo=4"}, {"name": "稻香", "album": "魔杰座", "mood": "治愈", "note": "累的时候，不妨回到最初的简单与快乐。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/1b/63/9e/1b639e5b-f8ca-a6e1-8612-6396bc9ff0eb/4711448407424.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/d8/da/afd8daa7-b2aa-fb44-b4e0-258ad25187f5/mzaf_18323630198043973445.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E7%A8%BB%E9%A6%99/1624000713?i=1624001324&uo=4"}, {"name": "青花瓷", "album": "我很忙", "mood": "怀旧", "note": "一段东方意境，像一幅慢慢展开的画。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b8/83/7f/b8837f2a-324a-f6ad-ff5a-0805e9210181/JAY.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/15/ff/3a15ff0b-ee24-a863-db04-8a489be66397/mzaf_1259240667288251806.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E9%9D%92%E8%8A%B1%E7%93%B7/536030690?i=536030695&uo=4"}, {"name": "简单爱", "album": "范特西", "mood": "青春", "note": "最珍贵的喜欢，往往藏在平凡的小事里。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a4/f2/f0/a4f2f0d4-cc80-d1a0-7f20-a0cc842a523c/JAY.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/c2/35/99c23519-691d-28bd-3263-54ee44ea4b1a/mzaf_16660115524814344678.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E7%B0%A1%E5%96%AE%E6%84%9B/535739206?i=535739351&uo=4"}, {"name": "告白气球", "album": "周杰伦的床边故事", "mood": "治愈", "note": "喜欢可以很轻盈，也可以很勇敢。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/58/28/f4/5828f491-62ab-61b6-25b4-23838e4f1dcf/dj.sxbqzong.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e5/24/59/e5245986-c2d0-a701-5bde-bbc9373da1dc/mzaf_13819014783674734406.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E5%91%8A%E7%99%BD%E6%B0%A3%E7%90%83/1118757859?i=1118757877&uo=4"}, {"name": "不能说的秘密", "album": "不能说的秘密", "mood": "深夜", "note": "有些话没说出口，却被旋律记住了。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/97/7b/6f/977b6f87-746d-637d-a52e-235005fc84a4/4711448407394.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/b9/5b/4ab95b4c-2204-eb57-d50d-49d08a9b156d/mzaf_7071041114377810492.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E4%B8%8D%E8%83%BD%E8%AA%AA%E7%9A%84%E7%A7%98%E5%AF%86/1624051140?i=1624051288&uo=4"}, {"name": "蒲公英的约定", "album": "我很忙", "mood": "怀旧", "note": "年少的约定，总会带着一点随风的遗憾。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b8/83/7f/b8837f2a-324a-f6ad-ff5a-0805e9210181/JAY.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e1/e9/94/e1e9945c-e0a8-d7fc-9b85-843cf785cecb/mzaf_5426248604184303369.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E8%92%B2%E5%85%AC%E8%8B%B1%E7%9A%84%E7%B4%84%E5%AE%9A/536030690?i=536030697&uo=4"}, {"name": "一路向北", "album": "11月的萧邦", "mood": "深夜", "note": "离开不是终点，而是和过去慢慢告别。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9e/35/ad/9e35ad1e-749e-75b6-0539-1e80cea1817b/JAY11.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/23/91/f6239173-79c5-663b-0894-b143753d1722/mzaf_10517715920157224642.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E4%B8%80%E8%B7%AF%E5%90%91%E5%8C%97-bonus-track/536009641?i=536009753&uo=4"}, {"name": "手写的从前", "album": "哎呦，不错哦", "mood": "青春", "note": "纸笔时代的心事，一笔一画都认真。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/16/db/ff/16dbff09-0750-29b0-07b7-3fa44f8a556e/dj.nzqvfsza.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/58/12/32/58123273-949d-69ec-1651-55ec8c1b7d7b/mzaf_2028662354983002746.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E6%89%8B%E5%AF%AB%E7%9A%84%E5%BE%9E%E5%89%8D/944321428?i=944321446&uo=4"}, {"name": "等你下课", "album": "等你下课", "mood": "青春", "note": "长大后回望，校门口的等待还在。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/85/a5/52/85a55237-6d96-a656-21cf-715b72be15a9/cover.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/de/6b/9c/de6b9c3d-9958-651e-9a51-6d33cd2d1f33/mzaf_14025154633738503066.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E7%AD%89%E4%BD%A0%E4%B8%8B%E8%AA%B2-with-%E6%A5%8A%E7%91%9E%E4%BB%A3/1336404440?i=1336404847&uo=4"}, {"name": "枫", "album": "11月的萧邦", "mood": "深夜", "note": "秋天的告别，总是来得安静。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9e/35/ad/9e35ad1e-749e-75b6-0539-1e80cea1817b/JAY11.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/73/ea/8e73ea9a-9fa6-bd5e-26a5-965e4a1ce51d/mzaf_4647971212508521464.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E6%A5%93/536009641?i=536009647&uo=4"}, {"name": "安静", "album": "范特西", "mood": "深夜", "note": "钢琴声里，把话都说完了。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a4/f2/f0/a4f2f0d4-cc80-d1a0-7f20-a0cc842a523c/JAY.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/c3/50/d4c35090-5ce2-0577-89a9-a7b5aed8962b/mzaf_761017040051055634.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E5%AE%89%E9%9D%9C/535739206?i=535739359&uo=4"}, {"name": "搁浅", "album": "七里香", "mood": "深夜", "note": "克制的想念，最难放下。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/29/c1/2d/29c12de6-54b4-f549-9d9f-07d8a04221ea/JAY.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f7/e6/e6/f7e6e6e4-4dfa-7e7f-b905-a67738621992/mzaf_5977864392377716485.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E6%93%B1%E6%B7%BA/536114662?i=536115199&uo=4"}, {"name": "说好的幸福呢", "album": "魔杰座", "mood": "深夜", "note": "承诺还在原地，人已经走远。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/1b/63/9e/1b639e5b-f8ca-a6e1-8612-6396bc9ff0eb/4711448407424.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/80/f3/b9/80f3b9f7-4c57-5806-cd1e-599eedfbba7e/mzaf_16794607708915683607.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E8%AA%AA%E5%A5%BD%E7%9A%84%E5%B9%B8%E7%A6%8F%E5%91%A2/1624000713?i=1624001319&uo=4"}, {"name": "白色风车", "album": "依然范特西", "mood": "治愈", "note": "温柔地转，带走所有阴霾。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/6a/a3/8d/6aa38da9-3fc1-427c-59a7-fcd0cf21832d/JAY.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/f7/20/48f72073-80f4-c9fc-1bec-f966aed05752/mzaf_1916996128965015685.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E7%99%BD%E8%89%B2%E9%A2%A8%E8%BB%8A/536285027?i=536285264&uo=4"}, {"name": "听见下雨的声音", "album": "哎呦，不错哦", "mood": "治愈", "note": "雨夜里，心事被轻轻接住。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/16/db/ff/16dbff09-0750-29b0-07b7-3fa44f8a556e/dj.nzqvfsza.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/76/87/4a768770-85b4-846f-f779-259801e1803f/mzaf_13011721415631268082.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E8%81%BD%E8%A6%8B%E4%B8%8B%E9%9B%A8%E7%9A%84%E8%81%B2%E9%9F%B3/944321428?i=944321451&uo=4"}, {"name": "东风破", "album": "叶惠美", "mood": "怀旧", "note": "中国风的源头，一听就是江湖。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/45/8a/e4/458ae484-dc8b-5683-ce04-8d2948346462/JAY.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/48/e9/77/48e97700-c95b-3d23-17bc-ec6673433588/mzaf_7829398592808176673.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E6%9D%B1%E9%A2%A8%E7%A0%B4/535824731?i=535824740&uo=4"}, {"name": "菊花台", "album": "依然范特西", "mood": "怀旧", "note": "古风叙事里，藏着影视的记忆。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/6a/a3/8d/6aa38da9-3fc1-427c-59a7-fcd0cf21832d/JAY.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/15/16/2015168f-7021-f6b6-88d1-f8d02ba84725/mzaf_6852641384965058809.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E8%8F%8A%E8%8A%B1%E5%8F%B0/536285027?i=536285266&uo=4"}, {"name": "千里之外", "album": "依然范特西", "mood": "怀旧", "note": "距离再远，旋律也能抵达。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/6a/a3/8d/6aa38da9-3fc1-427c-59a7-fcd0cf21832d/JAY.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/7d/8e/1f7d8e3a-5555-5f02-67c2-48175a962ce2/mzaf_9705650129739495572.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E5%8D%83%E9%87%8C%E4%B9%8B%E5%A4%96-feat-%E8%B2%BB%E7%8E%89%E6%B8%85/536285027?i=536285259&uo=4"}, {"name": "红尘客栈", "album": "十二新作", "mood": "怀旧", "note": "江湖气里，也有儿女情长。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/81/83/e6/8183e6c0-7137-7009-347e-326b53cb4a3b/2000x2000pix.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b1/05/97/b10597b7-4202-ec69-4276-e75250010e88/mzaf_14577374834119768310.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E7%B4%85%E5%A1%B5%E5%AE%A2%E6%A3%A7/587743633?i=587743642&uo=4"}, {"name": "彩虹", "album": "我很忙", "mood": "治愈", "note": "雨后天晴，简单也是一种幸福。", "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b8/83/7f/b8837f2a-324a-f6ad-ff5a-0805e9210181/JAY.jpg/400x400bb.jpg", "pre": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/f8/58/10f85860-fbe9-b372-338a-48844d65e969/mzaf_8275780661696818690.plus.aac.p.m4a", "link": "https://music.apple.com/tw/album/%E5%BD%A9%E8%99%B9/536030690?i=536030694&uo=4"}], "playlists": [{"name": "青春放学后", "alias": "青春回响", "desc": "那些校园、晚风与未说出口的话，都藏在这些歌里。", "songs": ["简单爱", "晴天", "七里香", "蒲公英的约定", "稻香", "告白气球", "手写的从前", "等你下课"]}, {"name": "深夜耳机独白", "alias": "深夜电台", "desc": "适合安静独处的夜晚，让音乐陪你慢慢放空。", "songs": ["夜曲", "一路向北", "枫", "安静", "搁浅", "说好的幸福呢", "白色风车", "听见下雨的声音"]}, {"name": "旧时光放映厅", "alias": "周式星河", "desc": "从少年到长大，那些熟悉的旋律，依然能把人拉回从前。", "songs": ["青花瓷", "不能说的秘密", "东风破", "菊花台", "千里之外", "红尘客栈", "彩虹"]}], "essays": [["为什么《晴天》听不腻", "有些歌不是因为旋律多惊艳，而是它刚好承载了一段很干净的时光。每次前奏响起，脑子里都会浮现夏天、教室和风吹过的感觉。它不只是一首情歌，更像一张旧照片。我们反复听的，也许不是歌本身，而是那个曾经认真又纯粹的自己。"], ["深夜听歌", "白天有太多事情需要处理，只有到了晚上，世界才慢慢安静下来。戴上耳机，音乐就像一层薄薄的保护壳，把嘈杂隔在外面。有些情绪白天不敢想，却会在旋律里慢慢浮现。不用急着释怀，允许自己安静一会儿，也是一种温柔的休息。"], ["青春里的周杰伦", "周杰伦的歌，像是很多人青春的背景音乐。它不一定讲了多么宏大的故事，却总能精准触到少年时的心动、遗憾和迷茫。后来我们慢慢长大，再听这些歌，才发现旋律没有变，变的是听的人。但只要音乐响起，那段青春就还在。"]]};
+const SONGS=DATA.songs, byName={}; SONGS.forEach((s,i)=>{s.i=i;byName[s.name]=s});
+const audio=new Audio(); let cur=-1, queue=SONGS.map(s=>s.i), qpos=0;
+const $=id=>document.getElementById(id);
+function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}
+function playSong(i,q){ if(q){queue=q;qpos=q.indexOf(i)} const s=SONGS[i];
+ if(cur===i&&!audio.paused){audio.pause();return}
+ if(window.__song&&!window.__song.paused)window.__song.pause();
+ cur=i; audio.src=s.pre; audio.play();
+ $("player").style.display="flex"; $("pImg").src=s.img; $("pName").textContent=s.name; render(); }
+audio.addEventListener("timeupdate",()=>{ if(audio.duration){$("pBar").style.width=(audio.currentTime/audio.duration*100)+"%";$("pTime").textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration)}});
+audio.addEventListener("play",()=>{$("pPlay").textContent="⏸";render()});
+audio.addEventListener("pause",()=>{$("pPlay").textContent="▶";render()});
+audio.addEventListener("ended",()=>{ if(qpos<queue.length-1){qpos++;playSong(queue[qpos])} });
+$("pPlay").onclick=()=>{audio.paused?audio.play():audio.pause()};
+$("pNext").onclick=()=>{if(qpos<queue.length-1){qpos++;playSong(queue[qpos])}};
+$("pPrev").onclick=()=>{if(qpos>0){qpos--;playSong(queue[qpos])}};
+// 今日星曲：按星期情绪 + 日期种子
+const moodByDay=["怀旧","青春","治愈","深夜","怀旧","青春","深夜"];
+const now=new Date(), seed=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate();
+const pool=SONGS.filter(s=>s.mood===moodByDay[now.getDay()]);
+const today=pool[seed%pool.length];
+$("todayCard").innerHTML=`<img src="${today.img}"><div><div style="color:#f4a2b8;font-size:12px;letter-spacing:2px">今日推荐 · ${today.mood}</div><h3>${today.name}</h3><p>周杰伦 · 《${today.album}》<br>${today.note}</p><div class="row" style="max-width:280px"><button class="play" onclick="playSong(${today.i})">▶ 试听</button><a class="ext" target="_blank" href="${today.link}">完整版 ↗</a></div></div>`;
+// 筛选+搜索+随机
+let mood="全部", kw="";
 const moods=["全部","青春","深夜","治愈","怀旧"];
-const tags=document.getElementById("tags"),grid=document.getElementById("grid");
-moods.forEach((m,i)=>{const b=document.createElement("button");b.className="tag"+(i?"":" on");b.textContent=m;b.onclick=()=>{document.querySelectorAll(".tag").forEach(t=>t.classList.remove("on"));b.classList.add("on");render(m)};tags.appendChild(b)});
-function render(m){grid.innerHTML="";SONGS.forEach((s,i)=>{if(m!=="全部"&&s.mood!==m)return;
-const c=document.createElement("div");c.className="card"+(cur===i?" playing":"");
-c.innerHTML=`<img src="${s.img}" alt="${s.name}"><div class="name">《${s.name}》</div><div class="artist">周杰伦 · ${s.album}</div><div class="note">${s.note}</div><div class="mood"># ${s.mood}</div><div class="row"><button class="play">${cur===i&&!audio.paused?"⏸ 暂停":"▶ 试听"}</button><a class="ext" href="${s.link}" target="_blank" rel="noopener">完整版 ↗</a></div>`;
-c.querySelector(".play").onclick=()=>{if(cur===i){audio.paused?audio.play():audio.pause()}else{cur=i;audio.src=s.pre;audio.play()}render(m)};
-grid.appendChild(c)})}
-audio.onended=()=>{cur=-1;render(document.querySelector(".tag.on").textContent)};
-render("全部");
+function renderTags(){ $("tags").innerHTML=moods.map(m=>`<button class="tag ${m===mood?'on':''}" onclick="mood='${m}';renderTags();render()">${m}</button>`).join("")
+ +`<button class="tag" onclick="playSong(Math.floor(Math.random()*SONGS.length))">🎲 给我一点惊喜</button><input class="search" placeholder="搜索歌名 / 专辑" oninput="kw=this.value;render()">`; }
+function render(){ const list=SONGS.filter(s=>(mood==="全部"||s.mood===mood)&&(!kw||s.name.includes(kw)||s.album.includes(kw)));
+ $("grid").innerHTML=list.length?list.map(s=>`<div class="card ${cur===s.i&&!audio.paused?'playing':''}"><img src="${s.img}" loading="lazy" onclick="playSong(${s.i})"><div class="name">${s.name}</div><div class="artist">周杰伦 · ${s.album}</div><div class="note">${s.note}</div><div class="mood"># ${s.mood}</div><div class="row"><button class="play" onclick="playSong(${s.i})">${cur===s.i&&!audio.paused?'⏸ 暂停':'▶ 试听'}</button><a class="ext" target="_blank" href="${s.link}">完整版 ↗</a></div></div>`).join(""):'<p style="color:#cbb8e8">没有找到这首歌，换个关键词试试。</p>'; }
+renderTags(); render();
+// 主题歌单
+$("plist").innerHTML=DATA.playlists.map((p,pi)=>{const q=p.songs.map(n=>byName[n].i);
+ return `<div class="pl"><h3>${p.name}</h3><div class="alias">${p.alias} · ${p.songs.length} 首</div><p>${p.desc}</p><ol>${p.songs.map(n=>`<li onclick="playSong(${byName[n].i},[${q.join(",")}])">${n}</li>`).join("")}</ol><button class="play" style="width:100%" onclick="playSong(${q[0]},[${q.join(",")}])">▶ 连续播放</button></div>`}).join("");
+$("essayBox").innerHTML=DATA.essays.map(e=>`<div class="essay"><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join("");
 </script>
-
-<h2 id="ideas">💡 想法</h2>
-<p>未完成的创意也值得被保存。这里会记录想法从萌芽到长大的过程。</p>
-<h2 id="journal">🌱 正在生长</h2>
-<p>把灵感做成作品的过程，都会留在这里。</p>
-<footer>© Yuchen · 我的想法与创意</footer>
 </main>
 <script>
 document.querySelector('.jp-cta').addEventListener('click',function(){document.getElementById('music').scrollIntoView({behavior:'smooth'});});
