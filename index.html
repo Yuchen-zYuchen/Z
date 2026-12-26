@@ -49,10 +49,10 @@
 <div class="jp-stage" id="jp-stage">
 <canvas id="jp-canvas" role="img" aria-label="星光汇聚成周杰伦粒子形象的星空首屏"></canvas>
 <nav class="jp-nav"><div class="jp-logo">YUCHEN</div><div class="jp-links"><button type="button" aria-current="page">Music</button><button type="button">Ideas</button><button type="button">Journal</button></div></nav>
-<section class="jp-copy"><div class="jp-eyebrow">STARLIGHT · AURORA · JAY</div><h1 class="jp-title">星光聚合<br><em>成他的模样</em></h1><p class="jp-sub">我是 Yuchen。这里收藏我的音乐、想法和正在生长的创意，星光会慢慢汇聚成我喜欢的模样。</p><button class="jp-cta" type="button">进入音乐 →</button></section>
+<section class="jp-copy"><div class="jp-eyebrow">STARLIGHT · AURORA · JAY</div><h1 class="jp-title">星光聚合<br><em>成他的模样</em></h1><p class="jp-sub">我是 Yuchen。这里收藏我的音乐、想法和正在生长的创意，星光会慢慢汇聚成我喜欢的模样。</p><button class="jp-cta" type="button" onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">进入音乐 →</button></section>
 
 
-<div class="jp-name"><div class="hand">Jay Chou</div><div class="to">点击人物 · 播放《晴天》</div></div>
+
 <button class="jp-skip" id="jp-skip" type="button">跳过汇聚</button>
 </div>
 </div>
@@ -88,8 +88,8 @@ var elapsed=(performance.now()-start)/1000;
 if(elapsed>11&&x>.46&&x<.84&&y>.06&&y<.80){
 if(!window.__song){window.__song=new Audio('https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/d0/e7/20d0e7db-9c12-795a-d738-2fc3dde4ac9a/mzaf_10317517925583301645.plus.aac.p.m4a');window.__song.loop=true;}
 var hint=document.querySelector('.jp-name .to');
-if(window.__song.paused){window.__song.play();if(hint)hint.textContent='正在播放《晴天》试听 · 点击人物暂停';}
-else{window.__song.pause();if(hint)hint.textContent='点击人物 · 播放《晴天》';}
+if(window.__song.paused){window.__song.play();if(hint)hint.textContent='';}
+else{window.__song.pause();if(hint)hint.textContent='';}
 }});
 stage.addEventListener('mousemove',function(e){
 var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
